@@ -61,8 +61,8 @@ const Index: FunctionalComponent<Props> = () => (
       <link rel="shortcut icon" href={favicon} />
       <link rel="apple-touch-icon" href={ogImage} />
       <meta name="theme-color" content="#ff3385" />
-      <link rel="manifest" href="/manifest.json" />
-      <link rel="canonical" href={siteOrigin} />
+      <link rel="manifest" href={`${__BASE_PATH__}/manifest.json`} />
+      <link rel="canonical" href={`${siteOrigin}${__BASE_PATH__}/`} />
       <style
         dangerouslySetInnerHTML={{ __html: escapeStyleScriptContent(baseCss) }}
       />
@@ -92,7 +92,7 @@ const Index: FunctionalComponent<Props> = () => (
                 Initialization error: This site requires JavaScript, which is
                 disabled in your browser.
               </div>
-              <a class={snackbarStyle.button} href="/">
+              <a class={snackbarStyle.button} href={`${__BASE_PATH__}/`}>
                 reload
               </a>
             </div>

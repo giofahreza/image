@@ -61,6 +61,8 @@ export function escapeStyleScriptContent(str: string): string {
  * Origin of the site, depending on the environment.
  */
 export const siteOrigin = (() => {
+  if (process.env.SITE_ORIGIN)
+    return process.env.SITE_ORIGIN.replace(/\/$/, '');
   if (process.env.DEV_PORT) return `http://localhost:${process.env.DEV_PORT}`;
   // https://docs.netlify.com/configure-builds/environment-variables/#build-metadata
   if (process.env.CONTEXT === 'production') return 'https://squoosh.app';
